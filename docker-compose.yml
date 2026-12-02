@@ -1,0 +1,97 @@
+# Whole stack on one machine:   docker compose up -d --build --scale worker=4
+name: imgservice
+
+x-app-env: &app-env
+  POSTGRES_HOST: postgres
+  POSTGRES_DB: imgservice
+  POSTGRES_USER: imguser
+  POSTGRES_PASSWORD: imgpass
+  REDIS_HOST: redis
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_USER: rabbit
+  RABBITMQ_PASSWORD: rabbit
+  MINIO_ENDPOINT: minio:9000
+  MINIO_ACCESS_KEY: minioadmin
+  MINIO_SECRET_KEY: minioadmin123
+  MINIO_BUCKET: images
+  CACHE_DEFAULT: "true"
+  ADMIN_ENABLED: "true"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    environment:
+      RABBITMQ_DEFAULT_USER: rabbit
+      RABBITMQ_DEFAULT_PASS: rabbit
+    ports:
+      - "15672:15672"        # management UI: http://localhost:15672  (user rabbit / password rabbit)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: imgservice
+      POSTGRES_USER: imguser
+      POSTGRES_PASSWORD: imgpass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U imguser -d imgservice"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    user: "0:0"
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    ports:
+      - "9001:9001"          # MinIO console: http://localhost:9001  (minioadmin / minioadmin123)
+    volumes:
+      - miniodata:/data
+
+  api:
+    build:
+      context: ./services
+      dockerfile: api/Dockerfile
+    environment: *app-env
+    ports:
+      - "8000:8000"          # API: http://localhost:8000/docs
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+      minio: {condition: service_started}
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ./services
+      dockerfile: worker/Dockerfile
+    environment: *app-env
+    cpus: 1.0                # one vCPU per worker so results are comparable across configurations
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+      minio: {condition: service_started}
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  miniodata:

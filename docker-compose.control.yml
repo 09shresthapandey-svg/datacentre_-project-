@@ -1,0 +1,20 @@
+# Cloud "control VM": publishes the infrastructure ports so a separate worker VM can reach them.
+# Use together with the main file, and start everything except the workers:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.control.yml up -d --build \
+#       rabbitmq redis postgres minio api
+#
+# SECURITY: open these ports in the cloud firewall ONLY to the worker VM's internal IP.
+services:
+  rabbitmq:
+    ports:
+      - "5672:5672"
+  redis:
+    ports:
+      - "6379:6379"
+  postgres:
+    ports:
+      - "5432:5432"
+  minio:
+    ports:
+      - "9000:9000"

@@ -1,0 +1,47 @@
+{
+  "n_jobs": 500,
+  "workers": 4,
+  "killed_container": "9c56874f10a70add4374119cee5c439f5115918e5a3712afa38f60716f539ea8",
+  "finished_when_killed": 181,
+  "rabbitmq_redelivered_before": 2,
+  "rabbitmq_redelivered_after": 3,
+  "batch": {
+    "n_jobs": 500,
+    "done": 500,
+    "failed": 0,
+    "unfinished": 0,
+    "submit_errors": 0,
+    "submit_retries": 0,
+    "cached_jobs": 0,
+    "wall_s": 3.988,
+    "submit_s": 1.254,
+    "throughput_img_s": 125.366,
+    "p50_ms": 1636.2,
+    "p95_ms": 2771.0,
+    "server_p50_ms": 1384.8,
+    "server_p95_ms": 2612.9
+  },
+  "db_stats": {
+    "jobs_total": 500,
+    "jobs_distinct": 500,
+    "results_total": 500,
+    "results_distinct": 500,
+    "by_status": {
+      "done": 500
+    },
+    "cached_jobs": 0,
+    "done_without_result": 0,
+    "queue_depth": 0,
+    "cache_enabled": false
+  },
+  "checks": {
+    "a worker was killed while jobs were still pending": true,
+    "RabbitMQ redelivered the killed worker's job (counter went up)": true,
+    "all jobs reached a terminal state": true,
+    "every valid image ended in done": true,
+    "exactly 500 unique job IDs in PostgreSQL": true,
+    "no duplicate result rows": true,
+    "no 'done' job without a result": true
+  },
+  "passed": true
+}

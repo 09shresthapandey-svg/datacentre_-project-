@@ -1,0 +1,83 @@
+{
+  "n_evaluated": 500,
+  "top1_accuracy": 0.682,
+  "top5_accuracy": 0.898,
+  "per_class": {
+    "n01440764": {
+      "name": "tench",
+      "n": 50,
+      "top1": 49,
+      "top5": 50
+    },
+    "n02102040": {
+      "name": "English springer",
+      "n": 50,
+      "top1": 29,
+      "top5": 41
+    },
+    "n02979186": {
+      "name": "cassette player",
+      "n": 50,
+      "top1": 25,
+      "top5": 47
+    },
+    "n03000684": {
+      "name": "chain saw",
+      "n": 50,
+      "top1": 33,
+      "top5": 42
+    },
+    "n03028079": {
+      "name": "church",
+      "n": 50,
+      "top1": 12,
+      "top5": 40
+    },
+    "n03394916": {
+      "name": "French horn",
+      "n": 50,
+      "top1": 38,
+      "top5": 45
+    },
+    "n03417042": {
+      "name": "garbage truck",
+      "n": 50,
+      "top1": 36,
+      "top5": 48
+    },
+    "n03425413": {
+      "name": "gas pump",
+      "n": 50,
+      "top1": 34,
+      "top5": 43
+    },
+    "n03445777": {
+      "name": "golf ball",
+      "n": 50,
+      "top1": 44,
+      "top5": 47
+    },
+    "n03888257": {
+      "name": "parachute",
+      "n": 50,
+      "top1": 41,
+      "top5": 46
+    }
+  },
+  "batch": {
+    "n_jobs": 500,
+    "done": 500,
+    "failed": 0,
+    "unfinished": 0,
+    "submit_errors": 0,
+    "submit_retries": 0,
+    "cached_jobs": 0,
+    "wall_s": 6.105,
+    "submit_s": 0.983,
+    "throughput_img_s": 81.901,
+    "p50_ms": 2831.0,
+    "p95_ms": 4840.8,
+    "server_p50_ms": 2716.3,
+    "server_p95_ms": 4752.3
+  }
+}

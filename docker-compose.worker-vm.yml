@@ -1,0 +1,27 @@
+# Cloud "worker VM": runs only the worker containers and talks to the control VM.
+#
+#   export CONTROL_HOST=10.128.0.2        # the control VM's INTERNAL IP
+#   docker compose -f docker-compose.worker-vm.yml up -d --build --scale worker=4
+name: imgservice
+
+services:
+  worker:
+    build:
+      context: ./services
+      dockerfile: worker/Dockerfile
+    environment:
+      POSTGRES_HOST: ${CONTROL_HOST:?set CONTROL_HOST to the control VM internal IP}
+      POSTGRES_DB: imgservice
+      POSTGRES_USER: imguser
+      POSTGRES_PASSWORD: imgpass
+      REDIS_HOST: ${CONTROL_HOST}
+      RABBITMQ_HOST: ${CONTROL_HOST}
+      RABBITMQ_USER: rabbit
+      RABBITMQ_PASSWORD: rabbit
+      MINIO_ENDPOINT: ${CONTROL_HOST}:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin123
+      MINIO_BUCKET: images
+      CACHE_DEFAULT: "true"
+    cpus: 1.0
+    restart: unless-stopped

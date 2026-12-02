@@ -1,0 +1,14 @@
+# Everything needed on YOUR machine to run the experiments and tests (not the containers).
+# Install:  python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt
+requests==2.32.3
+numpy>=1.26
+matplotlib>=3.8
+Pillow>=10.0
+pytest>=8.0
+# needed only for tests/test_api.py (the API is tested with a fake service):
+fastapi==0.115.0
+httpx>=0.27
+python-multipart==0.0.9
+# Optional, for tests/test_model.py (otherwise that test is skipped; the model runs inside Docker anyway):
+# torch==2.4.1
+# torchvision==0.19.1
