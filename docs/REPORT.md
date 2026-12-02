@@ -140,4 +140,3 @@ See the README: `docker compose up -d --build`, then `python experiments/run_all
 ## 7. Use of outside resources
 Pretrained MobileNetV2 weights (torchvision, ImageNet); Imagenette dataset (fast.ai); FastAPI, RabbitMQ, MinIO, Redis, PostgreSQL and Docker as building blocks.
 I used an AI assistant (Claude, by Anthropic) to help generate the project code and the draft of this report. I ran all the experiments on my own computer and the numbers above come from my own runs.
-**[Add one sentence here about the classmate feedback that led to the fault-tolerance goal, if your course requires it.]**
