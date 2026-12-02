@@ -42,7 +42,7 @@ at least **8 CPUs and 8 GB RAM** (Docker Desktop → Settings → Resources).
 
 ```bash
 # 1. get the code
-git clone <your-repo-url> image-service
+git clone https://github.com/09shresthapandey-svg/datacentre_-project- image-service
 cd image-service
 
 # 2. start the whole stack with 2 workers (first build downloads PyTorch, ~5 min)
@@ -150,14 +150,14 @@ The whole stack runs on one VM with the same `docker-compose.yml`. For the two-V
 **Control VM** (e.g. `e2-standard-4`, runs API, RabbitMQ, Redis, PostgreSQL, MinIO):
 
 ```bash
-git clone <your-repo-url> image-service && cd image-service
+git clone <https://github.com/09shresthapandey-svg/datacentre_-project-> image-service && cd image-service
 docker compose -f docker-compose.yml -f docker-compose.control.yml up -d --build rabbitmq redis postgres minio api
 ```
 
 **Worker VM** (e.g. `e2-standard-8`, runs 1–8 workers, 1 vCPU each):
 
 ```bash
-git clone <your-repo-url> image-service && cd image-service
+git clone <https://github.com/09shresthapandey-svg/datacentre_-project-> image-service && cd image-service
 export CONTROL_HOST=<control VM INTERNAL IP>
 docker compose -f docker-compose.worker-vm.yml up -d --build --scale worker=4
 ```
