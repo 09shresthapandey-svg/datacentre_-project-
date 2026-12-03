@@ -22,7 +22,7 @@ A client uploads an image, immediately receives a **job ID**, and can later quer
 | Encoding | JSON | Queue messages and API responses |
 | ML model | Pretrained MobileNetV2 (ImageNet), PyTorch, CPU only | The AI component inside each worker (no training) |
 
-### How one job flows (numbers match the diagram)
+### How one job flows
 
 1. Client sends `POST /jobs` with an image.
 2. API hashes the image (SHA-256), stores it in MinIO and creates a durable job row in PostgreSQL. If Redis already holds a cached result for that hash, the job is completed immediately (caching experiment).
